@@ -125,7 +125,7 @@ def _audit_runner_args(command_name: str, args: list[str]) -> str | None:
 
 
 def audit_mcp_config(path: Path, display_path: str) -> list[Finding]:
-    raw = path.read_text(encoding="utf-8", errors="replace")
+    raw = path.read_text(encoding="utf-8-sig", errors="replace")
     lines = raw.splitlines()
     findings: list[Finding] = []
 

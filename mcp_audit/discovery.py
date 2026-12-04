@@ -112,7 +112,7 @@ def has_inline_ignore(line_text: str) -> bool:
 
 def _looks_like_mcp_json(path: Path) -> bool:
     try:
-        raw = path.read_text(encoding="utf-8", errors="replace")
+        raw = path.read_text(encoding="utf-8-sig", errors="replace")
         if len(raw) > 2_000_000:
             return False
         data = json.loads(raw)
