@@ -1,0 +1,48 @@
+name: "mcp-audit"
+description: "Zero-dependency security auditor for AI coding workspaces, MCP configs, and agent skills"
+author: "mugosec"
+
+inputs:
+  path:
+    description: "Workspace directory or file to audit"
+    required: false
+    default: "."
+  format:
+    description: "Output format: terminal, json, or sarif"
+    required: false
+    default: "terminal"
+  severity:
+    description: "Minimum severity threshold (CRITICAL, HIGH, MEDIUM, LOW)"
+    required: false
+    default: "LOW"
+  fail-on:
+    description: "Fail CI on severity at or above this threshold (CRITICAL, HIGH, MEDIUM, LOW, NONE)"
+    required: false
+    default: "HIGH"
+  sarif-file:
+    description: "File path to save SARIF output when format=sarif"
+    required: false
+    default: "mcp-audit.sarif"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install mcp-audit
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Run mcp-audit
+      shell: bash
+      run: |
+        if [ "${{ inputs.format }}" = "sarif" ]; then
+          set +e
+          mcp-audit scan "${{ inputs.path }}" --format sarif --severity "${{ inputs.severity }}" --fail-on "${{ inputs.fail-on }}" > "${{ inputs.sarif-file }}"
+          CODE=$?
+          set -e
+          exit $CODE
+        else
+          mcp-audit scan "${{ inputs.path }}" --format "${{ inputs.format }}" --severity "${{ inputs.severity }}" --fail-on "${{ inputs.fail-on }}" --no-color
+        fi

@@ -1,0 +1,7 @@
+- id: mcp-audit
+  name: mcp-audit (AI & MCP Security Check)
+  description: Audit MCP configs, agent skills, and prompt files for secrets, tool poisoning, and injection
+  entry: mcp-audit scan . --fail-on HIGH
+  language: python
+  pass_filenames: false
+  always_run: true

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-audit"
+version = "1.0.0"
+description = "Zero-dependency security auditor for AI coding workspaces, MCP server configs, agent skills, and rug-pull drift"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "mugosec"}]
+keywords = ["mcp", "ai-security", "prompt-injection", "appsec", "devsecops", "sarif", "trojan-source"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mcp-audit = "mcp_audit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mugosec/mcp-audit"
+Repository = "https://github.com/mugosec/mcp-audit"
+Issues = "https://github.com/mugosec/mcp-audit/issues"
+
+[tool.setuptools.packages.find]
+include = ["mcp_audit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
